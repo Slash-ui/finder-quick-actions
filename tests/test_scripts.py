@@ -145,7 +145,9 @@ class Website(unittest.TestCase):
             with mock.patch.object(release, "CHANGELOG", changelog):
                 notes = release.notes(version)
         self.assertIn(release.SITE_URL, notes)
+        guide = qa.guide(actions, version)
         for name in packages:
+            self.assertIn(qa.download_url(version, name), guide)
             self.assertIn(qa.download_url(version, name), page)
             self.assertIn(qa.download_url(version, name), notes)
 

@@ -231,8 +231,10 @@ def download_url(version, name):
 def guide(actions, version):
     """The user guide: the README in each package and part of the release notes."""
     rows = [f"| {meta['name']} | {', '.join(f'`{a}`' for a in meta['accepts'])} "
-            f"| {meta['description']} | `{folder.name}-{version}.zip` |" for folder, meta in actions]
+            f"| {meta['description']} | [`{folder.name}-{version}.zip`]"
+            f"({download_url(version, f'{folder.name}-{version}.zip')}) |" for folder, meta in actions]
     text = (ROOT / "docs/user-guide.md").read_text("utf-8")
+    text = text.replace("{{DOWNLOADS}}", f"{REPO_URL}/releases/download/v{version}")
     return text.replace("{{VERSION}}", version).replace("{{ACTIONS}}", "\n".join(rows))
 
 

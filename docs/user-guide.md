@@ -1,7 +1,8 @@
 ## Finder Quick Actions {{VERSION}}: user guide
 
 Small Quick Actions for the Finder on macOS. Right-click a file, choose **Quick
-Actions**, and it's done.
+Actions**, and it's done. For a quick introduction, see the
+[website](https://slash-ui.github.io/finder-quick-actions/).
 
 ### What's included
 
@@ -13,9 +14,9 @@ Each download on the release page is one of these:
 
 | File | What it is |
 |---|---|
-| `finder-quick-actions-{{VERSION}}.zip` | Every action, this guide and the licence |
+| [`finder-quick-actions-{{VERSION}}.zip`]({{DOWNLOADS}}/finder-quick-actions-{{VERSION}}.zip) | Every action, this guide and the licence |
 | `<action>-{{VERSION}}.zip` | One action, this guide and the licence |
-| `SHA256SUMS` | A fingerprint (checksum) of each zip, to check your download |
+| [`SHA256SUMS`]({{DOWNLOADS}}/SHA256SUMS) | A fingerprint (checksum) of each zip, to check your download |
 
 "Source code" is added by GitHub. You only need it to read or build the source.
 
