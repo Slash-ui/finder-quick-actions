@@ -1,0 +1,61 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+Icon[]
+
+# Build output: Quick Actions are generated from actions/ by scripts/qa.py
+/dist/
+*.workflow/
+*.zip
+*.dmg
+*.pkg
+
+# Pinned scanners downloaded by scripts/install-tools.sh
+/.tools/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.keychain
+*.keychain-db
+id_rsa*
+id_ed25519*
+.netrc
+.npmrc
+credentials.json
+secrets.json
+
+# Personal Claude Code settings (the shared .claude/settings.json is committed)
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs and scratch files
+*.log
+/tmp/
