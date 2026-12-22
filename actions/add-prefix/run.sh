@@ -102,14 +102,14 @@ for position in $order; do
   number=$((number + 1))
 done
 
+# Tell the person, then finish normally: after an error, macOS would add a second message that says nothing useful.
 if [ "${#problems[@]}" -gt 0 ]; then
   message=$(printf '%s\n' "${problems[@]:0:10}")
   [ "${#problems[@]}" -le 10 ] || message+=$'\n'"and $((${#problems[@]} - 10)) more"
-  osascript - "$message" >/dev/null <<'APPLESCRIPT' || true
+  osascript - "$message" >/dev/null <<'APPLESCRIPT' || exit 1
 on run argv
   tell current application to activate
   display alert "Add Prefix" message (item 1 of argv)
 end run
 APPLESCRIPT
-  exit 1
 fi

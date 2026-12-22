@@ -7,8 +7,9 @@ export LC_ALL=en_US.UTF-8
 
 exists() { [ -e "$1" ] || [ -L "$1" ]; }
 
+# Finish normally after this: after an error, macOS would add a second message that says nothing useful.
 show_message() {
-  osascript - "$1" >/dev/null <<'APPLESCRIPT' || true
+  osascript - "$1" >/dev/null <<'APPLESCRIPT' || exit 1
 on run argv
   tell current application to activate
   display alert "Change Name Case" message (item 1 of argv)
@@ -87,7 +88,7 @@ convert() { # style, name
 
 if ! command -v perl >/dev/null; then
   show_message "This action needs perl, which this Mac doesn't have. Nothing was renamed."
-  exit 1
+  exit 0
 fi
 
 style=$(osascript - "kebab-case" "snake_case" "camelCase" "PascalCase" "Title Case" "Sentence case" \
@@ -149,5 +150,5 @@ if [ "${#problems[@]}" -gt 0 ]; then
   message=$(printf '%s\n' "${problems[@]:0:10}")
   [ "${#problems[@]}" -le 10 ] || message+=$'\n'"and $((${#problems[@]} - 10)) more"
   show_message "$message"
-  exit 1
+  exit 0
 fi

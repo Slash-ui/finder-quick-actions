@@ -78,7 +78,7 @@ make_pdf "$here/single.pdf" 1
 make_pdf "$here/locked.pdf" 2 secret
 echo 'not a PDF' > damaged.pdf
 make_pdf "$here/last.pdf" 2
-if /bin/bash "$RUN" "$here/single.pdf" "$here/locked.pdf" "$here/damaged.pdf" "$here/last.pdf"; then exit 1; fi
+/bin/bash "$RUN" "$here/single.pdf" "$here/locked.pdf" "$here/damaged.pdf" "$here/last.pdf"
 [ -e last-pages/last-02.pdf ]
 printf '%s\n' 'single.pdf: has only one page' 'locked.pdf: is protected with a password' \
   'damaged.pdf: could not be read as a PDF' | diff - "$STUB/alert"
@@ -89,9 +89,19 @@ printf '%s\n' 'single.pdf: has only one page' 'locked.pdf: is protected with a p
 mkdir read-only
 cp Report.pdf read-only
 chmod 500 read-only
-if /bin/bash "$RUN" "$here/read-only/Report.pdf"; then exit 1; fi
+/bin/bash "$RUN" "$here/read-only/Report.pdf"
 chmod 700 read-only
 grep -q 'read-only' "$STUB/alert"
 
 [ -z "$(find . -name '.split-pdf*')" ]
 /bin/bash "$RUN"
+
+# If our message can't be shown, it fails, so that macOS says something.
+mv "$STUB/bin/osascript" "$STUB/bin/working"
+cat > "$STUB/bin/osascript" <<'STUB'
+#!/bin/bash
+if [ "$1" = "-l" ] || [ "$#" -gt 2 ]; then exec "$STUB/bin/working" "$@"; fi
+exit 1
+STUB
+chmod +x "$STUB/bin/osascript"
+if /bin/bash "$RUN" "$here/single.pdf"; then exit 1; fi

@@ -124,7 +124,7 @@ makes Memo_v3.txt Memo.txt
 mkdir mixed
 touch secret.txt last.txt mixed/fine mixed/secret
 chmod 000 secret.txt mixed/secret
-if /bin/bash "$RUN" "$here/secret.txt" "$here/mixed" "$here/last.txt"; then exit 1; fi
+/bin/bash "$RUN" "$here/secret.txt" "$here/mixed" "$here/last.txt"
 [ -e last_v2.txt ]
 [ ! -e secret_v2.txt ]
 [ ! -e mixed_v2 ]
@@ -135,8 +135,18 @@ grep -q '^mixed: .* is in the Bin$' "$STUB/alert"
 
 # If the Bin can't be used, say where the unfinished copy is.
 touch "$STUB/no-bin"
-if /bin/bash "$RUN" "$here/mixed"; then exit 1; fi
+/bin/bash "$RUN" "$here/mixed"
 grep -q '^mixed: .*Please delete "Unfinished copy' "$STUB/alert"
 [ ! -e mixed_v2 ]
 
 /bin/bash "$RUN"
+
+# If our message can't be shown, it fails, so that macOS says something.
+mv "$STUB/bin/osascript" "$STUB/bin/working"
+cat > "$STUB/bin/osascript" <<'STUB'
+#!/bin/bash
+if [ "$1" = "-l" ] || [ "$#" -gt 2 ]; then exec "$STUB/bin/working" "$@"; fi
+exit 1
+STUB
+chmod +x "$STUB/bin/osascript"
+if /bin/bash "$RUN" "$here/gone.txt"; then exit 1; fi

@@ -6,14 +6,15 @@ export LC_ALL=en_US.UTF-8
 
 [ "$#" -gt 0 ] || exit 0
 
+# Shows a message, then finishes normally: after an error, macOS would add a second message that says nothing useful.
 stop() {
-  osascript - "$1" >/dev/null <<'APPLESCRIPT' || true
+  osascript - "$1" >/dev/null <<'APPLESCRIPT' || exit 1
 on run argv
   tell current application to activate
   display alert "Zip for Client" message (item 1 of argv)
 end run
 APPLESCRIPT
-  exit 1
+  exit 0
 }
 
 folder="${1%/*}"
