@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited] # edited: the title may have changed
+  push:
+    branches: [main]
+  workflow_call: # the release runs the same checks on the tagged commit
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+# The job names are required checks in scripts/github-settings.sh; change both.
+jobs:
+  lint:
+    name: Lint and scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gitleaks reads the whole history
+          persist-credentials: false
+      - name: Install pinned scanners
+        run: scripts/install-tools.sh
+      - name: Lint and scan
+        run: scripts/lint.sh
+      - name: Check the pull request title and commits
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 scripts/commits.py title "$TITLE"
+          python3 scripts/commits.py range "$BASE..$HEAD"
+
+  test:
+    name: Tests on macOS
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the scripts
+        run: python3 -m unittest discover -s tests
+      - name: Test every action
+        run: scripts/qa.py test
+      - name: Build every action
+        run: |
+          scripts/qa.py build
+          find dist -type f -exec plutil -lint {} +
