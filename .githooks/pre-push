@@ -1,0 +1,10 @@
+#!/bin/bash
+# Checks the message and author of every commit the remote doesn't have yet.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+while read -r _ local_id _ _; do
+  # All zeros means the push deletes the ref.
+  if [[ "$local_id" =~ ^0+$ ]]; then continue; fi
+  python3 scripts/commits.py range "$local_id" --not "--remotes=$1"
+done

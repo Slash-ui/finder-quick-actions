@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+export PATH="$PWD/.tools:$PATH"
+
+python3 scripts/commits.py identity
+python3 scripts/qa.py validate
+command -v gitleaks >/dev/null || { echo "error: gitleaks is missing; run scripts/setup.sh" >&2; exit 1; }
+gitleaks git --staged --no-banner --redact --log-level warn .
