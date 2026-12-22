@@ -24,7 +24,7 @@
   <a href="docs/user-guide.md#use-an-action"><img src="https://img.shields.io/badge/Bash-3.2-4EAA25?logo=gnubash&amp;logoColor=white" alt="Bash 3.2"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.9 or newer"></a>
   <a href="SECURITY.md#what-to-expect-from-an-action"><img src="https://img.shields.io/badge/network-never-252525" alt="Network: never used"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Slash-ui/finder-quick-actions?label=licence&amp;color=lightgrey" alt="Licence: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT%20(logo%20excluded)-lightgrey" alt="Licence: MIT, logo excluded"></a>
 </p>
 
 <p align="center">
@@ -86,4 +86,8 @@ person who made the change, not the tool's, so there is always someone who answe
 
 ## Licence
 
-[MIT](LICENSE)
+The code is under the [MIT licence](LICENSE).
+
+**The Slash UI logo is not.** It belongs to Slash UI Pte Ltd (UEN 202601423D), all rights
+reserved, and is not for public use. Don't use, copy, change or share it without our
+written permission. If you publish your own version of this project, remove the logo first.

@@ -58,6 +58,12 @@ class Validate(unittest.TestCase):
 
 
 class Bundle(unittest.TestCase):
+    def test_logo_notice_is_everywhere_the_licence_is(self):
+        for name in ("LICENSE", "README.md", "docs/user-guide.md", "site/index.html"):
+            text = " ".join((ROOT / name).read_text("utf-8").split())
+            self.assertIn("belongs to Slash UI Pte Ltd (UEN 202601423D)", text, name)
+            self.assertIn("not for public use", text, name)
+
     def test_readme_lists_every_action(self):
         readme = (ROOT / "README.md").read_text("utf-8")
         for folder, meta in qa.load([]):
