@@ -1,0 +1,5 @@
+{
+  "name": "Shrink",
+  "description": "Saves a smaller copy next to each selected image or PDF: below 10 MB, below 5 MB or web size. Images are saved as JPEG.",
+  "accepts": ["public.image", "com.adobe.pdf"]
+}

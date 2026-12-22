@@ -54,6 +54,7 @@ is one short script you can read before you install it.
 | [Split PDF](actions/split-pdf/run.sh) | PDFs | Saves each page as its own PDF, in a new folder next to the original |
 | [Change Name Case](actions/change-name-case/run.sh) | Any file or folder | Renames to the style you pick: kebab-case, snake_case, camelCase, Title Case and seven more |
 | [Add Prefix](actions/add-prefix/run.sh) | Any file or folder | Puts a number, month, year or date in front of each name, or takes one off |
+| [Shrink](actions/shrink/run.sh) | Images and PDFs | Saves a smaller copy below 10 MB, below 5 MB or at web size. Images are saved as JPEG |
 
 ## Install
 
