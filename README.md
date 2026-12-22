@@ -37,3 +37,7 @@ and describe the action you want; the skills and agents in `.claude/` know the r
 ## Security
 
 Please report problems privately: see [SECURITY.md](SECURITY.md).
+
+## Licence
+
+[MIT](LICENSE)
