@@ -64,7 +64,7 @@ Without `--author-email`, GitHub may use a different address from the account.
 1. Run `scripts/release.py`. It changes nothing. Show the version and notes.
 2. After a yes, `scripts/release.py cut` pushes `release/X.Y.Z` and opens the pull request.
 3. Merge it as above. Then `git switch main && git pull && scripts/release.py tag` signs and
-   pushes the tag, and GitHub publishes the release.
+   pushes the tag, and GitHub builds the packages and publishes the release.
 
 Never edit `VERSION` by hand or move a released tag. If a release is wrong, fix it and cut
 the next patch.

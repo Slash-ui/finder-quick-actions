@@ -59,3 +59,9 @@ jobs:
         run: |
           scripts/qa.py build
           find dist -type f -exec plutil -lint {} +
+      - name: Build the release packages and check them
+        run: |
+          scripts/qa.py package
+          cd dist/release
+          shasum -a 256 -c SHA256SUMS
+          for file in *.zip; do unzip -tq "$file"; done

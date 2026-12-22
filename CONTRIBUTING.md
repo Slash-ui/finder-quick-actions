@@ -62,5 +62,9 @@ scripts/release.py cut    # open the release pull request
 scripts/release.py tag    # after the merge: sign and push the tag
 ```
 
-GitHub runs the checks again on the tag, then publishes the release.
+GitHub runs the checks again on the tag, then builds the packages, signs a record
+of where they were built and publishes the release. The release page is the changelog
+entry followed by `docs/user-guide.md`, which is also the README in each package. To see
+both first, run `scripts/qa.py package` and `scripts/release.py notes X.Y.Z`.
+
 The repository's security settings live in `scripts/github-settings.sh`.

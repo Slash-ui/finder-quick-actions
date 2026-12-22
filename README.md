@@ -14,7 +14,12 @@ is one short script you can read before you install it.
 
 ## Install
 
-You need Apple's command line tools (`xcode-select --install`).
+Published versions, with packages to download, a step-by-step guide and security advice,
+are on the [releases page](https://github.com/Slash-ui/finder-quick-actions/releases).
+The guide is also [in this repository](docs/user-guide.md).
+
+To install from the source instead, you need Apple's command line
+tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/Slash-ui/finder-quick-actions.git
@@ -37,6 +42,11 @@ and describe the action you want; the skills and agents in `.claude/` know the r
 ## Security
 
 Please report problems privately: see [SECURITY.md](SECURITY.md).
+
+## How AI was used
+
+We used AI tools to help create these Quick Actions. Each commit carries the name of the
+person who made the change, not the tool's, so there is always someone who answers for it.
 
 ## Licence
 
