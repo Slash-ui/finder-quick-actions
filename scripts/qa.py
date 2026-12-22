@@ -3,6 +3,7 @@
 
     scripts/qa.py validate            check every action against the rules
     scripts/qa.py build               write dist/<Name>.workflow
+    scripts/qa.py package             write the release zips and SHA256SUMS to dist/release
     scripts/qa.py test                run every action's test.sh
     scripts/qa.py install [slug ...]  build, then copy to ~/Library/Services
     scripts/qa.py uninstall [slug ...]
@@ -11,6 +12,7 @@ Name one or more slugs to limit any command to those actions.
 Needs only the Python 3.9 that comes with Apple's command line tools.
 """
 import argparse
+import hashlib
 import json
 import os
 import plistlib
@@ -20,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import uuid
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -220,6 +223,47 @@ def build(actions, out):
     return bundles
 
 
+def guide(actions, version):
+    """The user guide: the README in each package and part of the release notes."""
+    rows = [f"| {meta['name']} | {', '.join(f'`{a}`' for a in meta['accepts'])} "
+            f"| {meta['description']} | `{folder.name}-{version}.zip` |" for folder, meta in actions]
+    text = (ROOT / "docs/user-guide.md").read_text("utf-8")
+    return text.replace("{{VERSION}}", version).replace("{{ACTIONS}}", "\n".join(rows))
+
+
+def write_zip(path, files):
+    """Fixed dates and no compression, so the same source gives the same bytes anywhere."""
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as archive:
+        for name, data in sorted(files.items()):
+            entry = zipfile.ZipInfo(f"{path.stem}/{name}", (1980, 1, 1, 0, 0, 0))
+            entry.create_system = 3  # Unix, so the file mode below is used
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, data)
+
+
+def package(actions, out):
+    """Write one zip per action, one with them all, and their checksums."""
+    version = (ROOT / "VERSION").read_text("utf-8").strip()
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    common = {"README.md": guide(actions, version).encode("utf-8"),
+              "LICENSE": (ROOT / "LICENSE").read_bytes()}
+    everything = dict(common)
+    zips = []
+    with tempfile.TemporaryDirectory() as work:
+        for (folder, _), bundle in zip(actions, build(actions, Path(work))):
+            files = {str(p.relative_to(work)): p.read_bytes() for p in bundle.rglob("*") if p.is_file()}
+            everything.update(files)
+            zips.append(out / f"{folder.name}-{version}.zip")
+            write_zip(zips[-1], {**common, **files})
+    zips.append(out / f"finder-quick-actions-{version}.zip")
+    write_zip(zips[-1], everything)
+    sums = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in zips)
+    (out / "SHA256SUMS").write_text(sums, "utf-8")
+    return zips + [out / "SHA256SUMS"]
+
+
 def run_tests(actions):
     failed = []
     for folder, _ in actions:
@@ -278,7 +322,7 @@ def uninstall(actions):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["validate", "build", "test", "install", "uninstall"])
+    parser.add_argument("command", choices=["validate", "build", "package", "test", "install", "uninstall"])
     parser.add_argument("slugs", nargs="*")
     args = parser.parse_args()
     actions = load(args.slugs)
@@ -287,6 +331,11 @@ def main():
     elif args.command == "build":
         for bundle in build(actions, ROOT / "dist"):
             print(bundle.relative_to(ROOT))
+    elif args.command == "package":
+        if args.slugs:
+            sys.exit("error: a release always packages every action; leave out the slugs")
+        for path in package(actions, ROOT / "dist/release"):
+            print(path.relative_to(ROOT))
     elif args.command == "test":
         run_tests(actions)
     elif args.command == "install":

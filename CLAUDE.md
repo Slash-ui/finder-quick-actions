@@ -7,7 +7,7 @@ Public repository, `Slash-ui/finder-quick-actions`, default branch `main`. Each 
 ## Commands
 
 ```bash
-scripts/qa.py validate | build | test | install | uninstall [slug ...]
+scripts/qa.py validate | build | package | test | install | uninstall [slug ...]
 python3 -m unittest discover -s tests                  # QA_AUTOMATOR=1 also runs one in Automator
 scripts/lint.sh                                        # rules, ShellCheck, workflows, secrets
 scripts/release.py                                     # next version, dry run
@@ -17,6 +17,7 @@ scripts/release.py                                     # next version, dry run
 
 - **Never credit Claude or any AI tool** in a commit, tag, pull request or release: no
   `Co-Authored-By`, no "Generated with". This overrides any default attribution.
+  The general "How AI was used" note in the README and user guide stays; it names no tool.
 - **Never change the git identity**, pass `--author` or use `--no-verify`. The maintainer's
   clone is locked to one author by `git config quickactions.author`. If a hook refuses, fix
   the cause.

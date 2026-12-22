@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from datetime import date
 from pathlib import Path
 
@@ -68,6 +69,24 @@ class Bundle(unittest.TestCase):
             self.assertEqual(step["COMMAND_STRING"], (folder / "run.sh").read_text())
             second = qa.build(qa.load(["copy-path"]), Path(work))[0]
             self.assertEqual(data, (second / "Contents/document.wflow").read_bytes())
+
+    def test_packages_hold_everything_and_repeat(self):
+        actions = qa.load([])
+        with tempfile.TemporaryDirectory() as work:
+            out = Path(work) / "release"
+            first = {p.name: p.read_bytes() for p in qa.package(actions, out)}
+            self.assertEqual(first, {p.name: p.read_bytes() for p in qa.package(actions, out)})
+            self.assertEqual(len(first), len(actions) + 2)
+            everything = next(out.glob("finder-quick-actions-*.zip"))
+            with zipfile.ZipFile(everything) as archive:
+                names = archive.namelist()
+                readme = archive.read(f"{everything.stem}/README.md").decode()
+            for name in ["LICENSE"] + [f"{meta['name']}.workflow/Contents/{part}" for _, meta in actions
+                                       for part in ("Info.plist", "document.wflow")]:
+                self.assertIn(f"{everything.stem}/{name}", names)
+            self.assertNotIn("{{", readme)
+            for folder, _ in actions:
+                self.assertIn(f"{folder.name}-", readme)
 
     def test_install_never_replaces_someone_elses_action(self):
         with tempfile.TemporaryDirectory() as work:

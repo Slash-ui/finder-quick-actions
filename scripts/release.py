@@ -4,7 +4,7 @@
     scripts/release.py            show the next version and notes; changes nothing
     scripts/release.py cut        make release/X.Y.Z, push it, open a pull request
     scripts/release.py tag        after the merge: sign and push the vX.Y.Z tag
-    scripts/release.py notes X.Y.Z    print one version's changelog section
+    scripts/release.py notes X.Y.Z    print the release page: changes, then the user guide
 
 Breaking changes bump MAJOR (MINOR while on 0.x), feat bumps MINOR, and fix,
 perf and revert bump PATCH. Other commit types release nothing by themselves.
@@ -15,6 +15,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import qa
 from commits import SUBJECT
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -79,6 +80,12 @@ def section(changelog, version):
     if not match:
         sys.exit(f"error: CHANGELOG.md has no entry for {version}")
     return match[1].strip()
+
+
+def notes(version):
+    """The text of the GitHub Release."""
+    changes = section(CHANGELOG.read_text("utf-8"), version)
+    return f"## What's changed\n\n{changes}\n\n{qa.guide(qa.load([]), version)}"
 
 
 def plan():
@@ -146,7 +153,7 @@ def main():
     elif args == ["tag"]:
         tag()
     elif len(args) == 2 and args[0] == "notes":
-        print(section(CHANGELOG.read_text("utf-8"), args[1]))
+        print(notes(args[1]))
     else:
         sys.exit(__doc__)
 
