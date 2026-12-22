@@ -1,7 +1,42 @@
-# Finder Quick Actions
+<p align="center">
+  <a href="https://slashui.com"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-slashui-dark.svg">
+    <img src=".github/assets/logo-slashui-light.svg" alt="Slash UI" width="200">
+  </picture></a>
+</p>
 
-Small, readable Quick Actions for the Finder on macOS. Right-click a file, choose
-**Quick Actions**, and it's done.
+<h1 align="center">Finder Quick Actions</h1>
+
+<p align="center">
+  <strong>Right-click a file, choose Quick Actions, and it's done.</strong><br>
+  Small, readable Quick Actions for the Finder on macOS. Built by <a href="https://slashui.com">Slash UI</a>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Slash-ui/finder-quick-actions/actions/workflows/ci.yml"><img src="https://github.com/Slash-ui/finder-quick-actions/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI on main"></a>
+  <a href="https://github.com/Slash-ui/finder-quick-actions/actions/workflows/release.yml"><img src="https://github.com/Slash-ui/finder-quick-actions/actions/workflows/release.yml/badge.svg" alt="Release workflow"></a>
+  <a href="https://github.com/Slash-ui/finder-quick-actions/actions/workflows/github-code-scanning/codeql"><img src="https://github.com/Slash-ui/finder-quick-actions/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main" alt="CodeQL on main"></a>
+  <a href="https://github.com/Slash-ui/finder-quick-actions/releases"><img src="https://img.shields.io/github/v/release/Slash-ui/finder-quick-actions?label=version&amp;color=5F53EF" alt="Latest version"></a>
+  <a href="scripts/lint.sh"><img src="https://img.shields.io/badge/security%20scans-gitleaks%20%C2%B7%20zizmor-2EA44F" alt="Security scans: gitleaks, zizmor"></a>
+  <a href="CONTRIBUTING.md#commits-and-versions"><img src="https://img.shields.io/badge/commits-Conventional-FE5196?logo=conventionalcommits&amp;logoColor=white" alt="Conventional Commits"></a>
+  <br>
+  <a href="#install"><img src="https://img.shields.io/badge/macOS-Finder-000000?logo=apple&amp;logoColor=white" alt="macOS Finder"></a>
+  <a href="docs/user-guide.md#use-an-action"><img src="https://img.shields.io/badge/Bash-3.2-4EAA25?logo=gnubash&amp;logoColor=white" alt="Bash 3.2"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.9 or newer"></a>
+  <a href="SECURITY.md#what-to-expect-from-an-action"><img src="https://img.shields.io/badge/network-never-252525" alt="Network: never used"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Slash-ui/finder-quick-actions?label=licence&amp;color=lightgrey" alt="Licence: MIT"></a>
+</p>
+
+<p align="center">
+  <a href="#actions">Actions</a> ·
+  <a href="#install">Install</a> ·
+  <a href="docs/user-guide.md">User guide</a> ·
+  <a href="#add-your-own">Add your own</a> ·
+  <a href="#security">Security</a> ·
+  <a href="#how-ai-was-used">How AI was used</a>
+</p>
+
+---
 
 Nothing here uses the network, asks for admin rights or collects anything. Each action
 is one short script you can read before you install it.
