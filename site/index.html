@@ -20,6 +20,7 @@
   <nav aria-label="Main">
     <a href="#actions">Actions</a>
     <a href="#install">Install</a>
+    <a href="#uninstall">Uninstall</a>
     <a href="#safety">Safety</a>
     <a href="{{REPO}}">GitHub</a>
   </nav>
@@ -87,7 +88,30 @@ scripts/qa.py install</code></pre>
       <p>It never replaces a Quick Action that came from somewhere else.</p>
     </div>
   </div>
-  <p>Action not in the menu? In System Settings, search for "Extensions", open the Finder list and turn it on. The <a href="{{REPO}}/blob/v{{VERSION}}/docs/user-guide.md">user guide</a> also covers updating and removing.</p>
+  <p>Action not in the menu? In System Settings, search for "Extensions", open the Finder list and turn it on. The <a href="{{REPO}}/blob/v{{VERSION}}/docs/user-guide.md">user guide</a> also covers updating.</p>
+</section>
+
+<section class="bone" id="uninstall">
+  <div class="wrap">
+    <h2>How to uninstall</h2>
+    <p class="lead">Changed your mind? Your own files and other Quick Actions stay as they are.</p>
+    <div class="ways">
+      <div>
+        <h3>In Finder</h3>
+        <p>This works however you installed them.</p>
+        <ol>
+          <li>Choose <strong>Go &gt; Go to Folder</strong>, enter <code>~/Library/Services</code> and press Return.</li>
+          <li>Move the action, such as <code>{{EXAMPLE}}.workflow</code>, to the Bin.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>From the source</h3>
+        <p>In the <code>finder-quick-actions</code> folder, this deletes every action from this project straight away, without using the Bin:</p>
+        <pre tabindex="0" aria-label="Command to uninstall every action"><code>scripts/qa.py uninstall</code></pre>
+        <p>To remove only one, add its name, such as <code>copy-path</code>.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="dark" id="safety">

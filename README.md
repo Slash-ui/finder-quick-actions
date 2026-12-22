@@ -30,6 +30,7 @@
 <p align="center">
   <a href="#actions">Actions</a> ·
   <a href="#install">Install</a> ·
+  <a href="#uninstall">Uninstall</a> ·
   <a href="https://slash-ui.github.io/finder-quick-actions/">Website</a> ·
   <a href="docs/user-guide.md">User guide</a> ·
   <a href="#add-your-own">Add your own</a> ·
@@ -68,7 +69,24 @@ If an action doesn't show up, turn it on in System Settings by searching for
 "Extensions" and opening the Finder list.
 
 The installer never replaces a Quick Action it didn't install. To update, run
-`git pull` and install again. To remove them, run `scripts/qa.py uninstall`.
+`git pull` and install again.
+
+## Uninstall
+
+This works however you installed them:
+
+1. In Finder, choose **Go > Go to Folder**, enter `~/Library/Services` and press Return.
+2. Move the action's `.workflow`, such as `Copy Path.workflow`, to the Bin.
+
+Or, from the source folder:
+
+```bash
+scripts/qa.py uninstall              # everything
+scripts/qa.py uninstall copy-path    # or just the ones you name
+```
+
+This removes only the actions from this project, and deletes them straight away instead of
+moving them to the Bin. Your own files and other Quick Actions stay as they are.
 
 ## Add your own
 
