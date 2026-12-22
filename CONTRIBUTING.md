@@ -67,4 +67,8 @@ of where they were built and publishes the release. The release page is the chan
 entry followed by `docs/user-guide.md`, which is also the README in each package. To see
 both first, run `scripts/qa.py package` and `scripts/release.py notes X.Y.Z`.
 
+The macOS tests run on Slash UI's own Mac for branches in this repository, and on GitHub's
+for forks. Before you approve a run for a fork, read its changes to `.github/`: a pull
+request can edit the workflow that chooses the Mac.
+
 The repository's security settings live in `scripts/github-settings.sh`.

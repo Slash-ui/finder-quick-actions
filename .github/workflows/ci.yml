@@ -45,7 +45,9 @@ jobs:
 
   test:
     name: Tests on macOS
-    runs-on: macos-26
+    # Our own Mac for our own branches, main and tags. This repository is public, so
+    # forks get a throwaway GitHub Mac. A fork can edit this line: read before approving a run.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'slashui-general' || 'macos-26' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
