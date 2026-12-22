@@ -47,6 +47,7 @@ is one short script you can read before you install it.
 | Action | Works on | What it does |
 |---|---|---|
 | [Copy Path](actions/copy-path/run.sh) | Any file or folder | Copies the full path of each selected item to the clipboard, one per line |
+| [Change Name Case](actions/change-name-case/run.sh) | Any file or folder | Renames to the style you pick: kebab-case, snake_case, camelCase, Title Case and seven more |
 
 ## Install
 
