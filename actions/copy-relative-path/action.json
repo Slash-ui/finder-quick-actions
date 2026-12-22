@@ -1,0 +1,5 @@
+{
+  "name": "Copy Relative Path",
+  "description": "Copies the path of each selected item to the clipboard, one per line: from the top of its Git project, or from your home folder (~), otherwise in full.",
+  "accepts": ["public.item"]
+}
