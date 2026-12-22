@@ -60,10 +60,17 @@ send PUT "$repo/actions/permissions/fork-pr-contributor-approval" '{"approval_po
 if gh api --silent "$repo/pages" 2>/dev/null; then method=PUT; else method=POST; fi
 send "$method" "$repo/pages" '{"build_type": "workflow"}'
 send PUT "$repo/environments/github-pages" '{"deployment_branch_policy": {"protected_branches": false, "custom_branch_policies": true}}'
-policies=$(gh api "$repo/environments/github-pages/deployment-branch-policies" --jq '.branch_policies[].name' 2>/dev/null || true)
-if ! grep -qxF 'v*' <<< "$policies"; then
+policies=$(gh api "$repo/environments/github-pages/deployment-branch-policies" \
+  --jq '.branch_policies[] | "\(.id) \(.type) \(.name)"' 2>/dev/null || true)
+if ! grep -q ' tag v\*$' <<< "$policies"; then
   send POST "$repo/environments/github-pages/deployment-branch-policies" '{"name": "v*", "type": "tag"}'
 fi
+# GitHub lets main publish too when Pages is first turned on; remove that and any other.
+while read -r id rule; do
+  if [ -n "$id" ] && [ "$rule" != 'tag v*' ]; then
+    send DELETE "$repo/environments/github-pages/deployment-branch-policies/$id"
+  fi
+done <<< "$policies"
 
 # No bypass, admins included. No approval count: GitHub doesn't let a sole
 # maintainer approve their own pull request.
