@@ -47,6 +47,7 @@ is one short script you can read before you install it.
 | Action | Works on | What it does |
 |---|---|---|
 | [Copy Path](actions/copy-path/run.sh) | Any file or folder | Copies the full path of each selected item to the clipboard, one per line |
+| [Split PDF](actions/split-pdf/run.sh) | PDFs | Saves each page as its own PDF, in a new folder next to the original |
 
 ## Install
 

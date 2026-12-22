@@ -1,0 +1,5 @@
+{
+  "name": "Split PDF",
+  "description": "Saves each page of the selected PDFs as its own PDF, in a new folder next to the original.",
+  "accepts": ["com.adobe.pdf"]
+}
