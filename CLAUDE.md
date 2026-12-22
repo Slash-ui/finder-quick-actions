@@ -10,6 +10,7 @@ Public repository, `Slash-ui/finder-quick-actions`, default branch `main`. Each 
 scripts/qa.py validate | build | package | test | install | uninstall [slug ...]
 python3 -m unittest discover -s tests                  # QA_AUTOMATOR=1 also runs one in Automator
 scripts/lint.sh                                        # rules, ShellCheck, workflows, secrets
+scripts/website.py                                     # build the website in dist/site
 scripts/release.py                                     # next version, dry run
 ```
 

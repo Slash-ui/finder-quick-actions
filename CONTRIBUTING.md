@@ -62,9 +62,14 @@ scripts/release.py cut    # open the release pull request
 scripts/release.py tag    # after the merge: sign and push the tag
 ```
 
-GitHub runs the checks again on the tag, then builds the packages, signs a record
-of where they were built and publishes the release. The release page is the changelog
-entry followed by `docs/user-guide.md`, which is also the README in each package. To see
-both first, run `scripts/qa.py package` and `scripts/release.py notes X.Y.Z`.
+GitHub runs the checks again on the tag, then builds the packages, signs a record of where
+they were built, publishes the release and updates the
+[website](https://slash-ui.github.io/finder-quick-actions/). The release page has download
+links, the changelog entry and `docs/user-guide.md`, which is also the README in each
+package. To see both first, run `scripts/qa.py package` and `scripts/release.py notes X.Y.Z`.
+
+The website is built from `site/` and the actions; to see it, run `scripts/website.py` and
+open `dist/site/index.html`. The macOS tests on GitHub run only for a release: on its pull
+request and on its tag. For anything else, run `scripts/qa.py test` on your Mac first.
 
 The repository's security settings live in `scripts/github-settings.sh`.

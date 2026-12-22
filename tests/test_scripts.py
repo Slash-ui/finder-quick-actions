@@ -1,6 +1,7 @@
 """Tests for the scripts. Run: python3 -m unittest discover -s tests"""
 import os
 import plistlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -8,6 +9,7 @@ import unittest
 import zipfile
 from datetime import date
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -15,6 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import commits  # noqa: E402
 import qa  # noqa: E402
 import release  # noqa: E402
+import website  # noqa: E402
 
 GOOD = "#!/bin/bash\nset -euo pipefail\n"
 META = '{"name": "Demo", "description": "Does a thing.", "accepts": ["public.item"]}'
@@ -111,6 +114,40 @@ class Bundle(unittest.TestCase):
             self.assertTrue(plist.exists())
             self.assertEqual(call("uninstall").returncode, 0)
             self.assertEqual(os.listdir(work), [])
+
+
+class Website(unittest.TestCase):
+    def test_page_is_complete_and_loads_nothing_from_elsewhere(self):
+        with tempfile.TemporaryDirectory() as work:
+            out = Path(work) / "site"
+            website.build(out)
+            page = (out / "index.html").read_text("utf-8")
+            style = (out / "style.css").read_text("utf-8")
+            self.assertNotIn("{{", page)
+            self.assertNotIn("<script", page)
+            for anchor in re.findall(r'href="#([^"]+)"', page):
+                self.assertIn(f'id="{anchor}"', page)
+            local = re.findall(r'(?:src|href)="((?!https:|#)[^"]+)"', page) + re.findall(r"url\(([^)]+)\)", style)
+            for name in local:
+                self.assertTrue((out / name).is_file(), name)
+            for source in re.findall(r'src="([^"]+)"', page):
+                self.assertFalse(source.startswith("http"), source)
+
+    def test_page_and_release_link_to_every_package(self):
+        actions = qa.load([])
+        with tempfile.TemporaryDirectory() as work:
+            packages = [p.name for p in qa.package(actions, Path(work) / "release")]
+        version = (ROOT / "VERSION").read_text("utf-8").strip()
+        page = website.page(actions, version)
+        with tempfile.TemporaryDirectory() as work:
+            changelog = Path(work) / "CHANGELOG.md"
+            changelog.write_text(f"# Changelog\n\n## [{version}] - today\n\n- a thing\n", "utf-8")
+            with mock.patch.object(release, "CHANGELOG", changelog):
+                notes = release.notes(version)
+        self.assertIn(release.SITE_URL, notes)
+        for name in packages:
+            self.assertIn(qa.download_url(version, name), page)
+            self.assertIn(qa.download_url(version, name), notes)
 
 
 @unittest.skipUnless(os.environ.get("QA_AUTOMATOR"), "set QA_AUTOMATOR=1 to run a bundle in Automator")
