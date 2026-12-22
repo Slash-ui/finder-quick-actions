@@ -41,8 +41,6 @@ def card(folder, meta, version, only):
 
 
 def page(actions, version):
-    menu = "".join(f'<span{" class=chosen" if folder.name == "copy-path" else ""}>{escape(meta["name"])}</span>'
-                   for folder, meta in actions[:5])
     values = {
         "VERSION": version,
         "REPO": qa.REPO_URL,
@@ -50,7 +48,6 @@ def page(actions, version):
         "BUNDLE": qa.download_url(version, f"finder-quick-actions-{version}.zip"),
         "SUMS": qa.download_url(version, "SHA256SUMS"),
         "EXAMPLE": escape(actions[0][1]["name"]),
-        "MENU": menu,
         "CARDS": "\n".join(card(folder, meta, version, len(actions) == 1) for folder, meta in actions),
     }
     text = (qa.ROOT / "site/index.html").read_text("utf-8")
