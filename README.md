@@ -53,6 +53,8 @@ is one short script you can read before you install it.
 | [Zip for Client](actions/zip-for-client/run.sh) | Any file or folder | Makes a zip without `.git`, `node_modules`, `.DS_Store`, `.env` and `.env.*`. It goes by name, so check for other private files yourself |
 | [Split PDF](actions/split-pdf/run.sh) | PDFs | Saves each page as its own PDF, in a new folder next to the original |
 | [Change Name Case](actions/change-name-case/run.sh) | Any file or folder | Renames to the style you pick: kebab-case, snake_case, camelCase, Title Case and seven more |
+| [Add Prefix](actions/add-prefix/run.sh) | Any file or folder | Puts a number, month, year or date in front of each name, or takes one off |
+| [Shrink](actions/shrink/run.sh) | Images and PDFs | Saves a smaller copy below 10 MB, below 5 MB or at web size. Images are saved as JPEG |
 
 ## See them work
 
