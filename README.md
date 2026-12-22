@@ -29,6 +29,7 @@
 
 <p align="center">
   <a href="#actions">Actions</a> ·
+  <a href="#see-them-work">See them work</a> ·
   <a href="#install">Install</a> ·
   <a href="https://slash-ui.github.io/finder-quick-actions/">Website</a> ·
   <a href="docs/user-guide.md">User guide</a> ·
@@ -47,6 +48,53 @@ is one short script you can read before you install it.
 | Action | Works on | What it does |
 |---|---|---|
 | [Copy Path](actions/copy-path/run.sh) | Any file or folder | Copies the full path of each selected item to the clipboard, one per line |
+
+## See them work
+
+Open one to watch it. The [website](https://slash-ui.github.io/finder-quick-actions/#actions) has
+the full recordings, which you can pause.
+
+<details open>
+<summary><strong>Copy Relative Path</strong></summary>
+<p>Copy Relative Path is chosen for a folder, and the short path it copied is pasted into Spotlight.</p>
+<img src=".github/assets/demos/copy-relative-path.gif" alt="Screen recording: Copy Relative Path is chosen for a folder, and the short path it copied is pasted into Spotlight." width="720">
+</details>
+
+<details>
+<summary><strong>Save New Version</strong></summary>
+<p>Brand Kit is copied to Brand Kit_v2, then Quote.docx to Quote_v2.docx and Quote_v3.docx.</p>
+<img src=".github/assets/demos/save-new-version.gif" alt="Screen recording: Brand Kit is copied to Brand Kit_v2, then Quote.docx to Quote_v2.docx and Quote_v3.docx." width="720">
+</details>
+
+<details>
+<summary><strong>Zip for Client</strong></summary>
+<p>A website folder with .env, .git and node_modules is zipped. The unzipped copy doesn't have them.</p>
+<img src=".github/assets/demos/zip-for-client.gif" alt="Screen recording: A website folder with .env, .git and node_modules is zipped. The unzipped copy doesn't have them." width="720">
+</details>
+
+<details>
+<summary><strong>Split PDF</strong></summary>
+<p>A six-page PDF becomes a folder of six one-page PDFs.</p>
+<img src=".github/assets/demos/split-pdf.gif" alt="Screen recording: A six-page PDF becomes a folder of six one-page PDFs." width="720">
+</details>
+
+<details>
+<summary><strong>Change Name Case</strong></summary>
+<p>UPPERCASE is picked from a list, and meeting notes becomes MEETING NOTES. The extension stays the same.</p>
+<img src=".github/assets/demos/change-name-case.gif" alt="Screen recording: UPPERCASE is picked from a list, and meeting notes becomes MEETING NOTES. The extension stays the same." width="720">
+</details>
+
+<details>
+<summary><strong>Add Prefix</strong></summary>
+<p>Three photos are selected, Numbers is picked from a list, and their names now start with 01-, 02- and 03-.</p>
+<img src=".github/assets/demos/add-prefix.gif" alt="Screen recording: Three photos are selected, Numbers is picked from a list, and their names now start with 01-, 02- and 03-." width="720">
+</details>
+
+<details>
+<summary><strong>Shrink</strong></summary>
+<p>Below 5 MB is picked for a 39.9 MB PDF, and a 4.9 MB copy appears next to it.</p>
+<img src=".github/assets/demos/shrink.gif" alt="Screen recording: Below 5 MB is picked for a 39.9 MB PDF, and a 4.9 MB copy appears next to it." width="720">
+</details>
 
 ## Install
 

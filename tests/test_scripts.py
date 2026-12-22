@@ -133,11 +133,17 @@ class Website(unittest.TestCase):
             self.assertNotIn("<script", page)
             for anchor in re.findall(r'href="#([^"]+)"', page):
                 self.assertIn(f'id="{anchor}"', page)
-            local = re.findall(r'(?:src|href)="((?!https:|#)[^"]+)"', page) + re.findall(r"url\(([^)]+)\)", style)
+            local = re.findall(r'(?:src|href|poster)="((?!https:|#)[^"]+)"', page) + re.findall(r"url\(([^)]+)\)", style)
             for name in local:
                 self.assertTrue((out / name).is_file(), name)
             for source in re.findall(r'src="([^"]+)"', page):
                 self.assertFalse(source.startswith("http"), source)
+
+    def test_every_recording_has_its_picture_and_shows_on_the_card(self):
+        for video in (ROOT / "site/demos").glob("*.mp4"):
+            self.assertTrue(video.with_suffix(".jpg").is_file(), video.name)
+            self.assertIn(f'src="demos/{video.name}"', website.demo(video.stem, "Demo"))
+        self.assertEqual(website.demo("no-such-action", "Demo"), "")
 
     def test_page_and_release_link_to_every_package(self):
         actions = qa.load([])

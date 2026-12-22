@@ -16,13 +16,22 @@ KINDS = {"public.item": "any file or folder", "public.folder": "folders", "publi
          "public.movie": "videos", "public.audio": "audio", "com.adobe.pdf": "PDFs"}
 
 
+def demo(slug, name):
+    """The action's screen recording, if site/demos has one. It plays only when asked to."""
+    if not (qa.ROOT / f"site/demos/{slug}.mp4").is_file():
+        return ""
+    return (f'<video controls muted playsinline preload="metadata" width="1280" height="1016" '
+            f'poster="demos/{slug}.jpg" src="demos/{slug}.mp4" '
+            f'aria-label="Screen recording, without sound: {name} used in Finder"></video>\n        ')
+
+
 def card(folder, meta, version, only):
     works_on = ", ".join(KINDS.get(kind, kind) for kind in meta["accepts"])
     link = escape(qa.download_url(version, f"{folder.name}-{version}.zip"))
     name = escape(meta["name"])
     script = escape((folder / "run.sh").read_text("utf-8").strip())
     return f"""      <article class="card">
-        <div><h3>{name}</h3>
+        <div>{demo(folder.name, name)}<h3>{name}</h3>
         <p>{escape(meta['description'])}</p>
         <p class="small">Works on {escape(works_on)}</p>
         <p><a href="{link}">Download {name}</a></p></div>
