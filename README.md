@@ -47,6 +47,7 @@ is one short script you can read before you install it.
 | Action | Works on | What it does |
 |---|---|---|
 | [Copy Path](actions/copy-path/run.sh) | Any file or folder | Copies the full path of each selected item to the clipboard, one per line |
+| [Copy Relative Path](actions/copy-relative-path/run.sh) | Any file or folder | Copies the path from the top of the Git project, or from your home folder (`~`), otherwise in full |
 | [Save New Version](actions/save-new-version/run.sh) | Any file or folder | Makes a numbered copy next to the original: `Quote_v2.docx`, then `Quote_v3.docx` |
 
 ## Install
