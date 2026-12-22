@@ -90,10 +90,25 @@ The installer never replaces a Quick Action that came from somewhere else.
 
 1. In Finder, select one or more files or folders.
 2. Right-click the selection, choose **Quick Actions**, then the action.
-3. For Copy Path, paste with Command-V. You get one full path per line.
+3. If a list opens, pick what you want. Cancel changes nothing.
+4. For Copy Path and Copy Relative Path, paste with Command-V. You get one path per line.
+
+If an action can't finish something, it shows a message that says which file and why.
 
 The actions run in `/bin/bash`, which comes with macOS. They work the same whether your
 Terminal uses Bash or zsh.
+
+### Good to know before you start
+
+- **Renaming changes the original.** Change Name Case and Add Prefix rename the items you
+  select, and Undo (Command-Z) may not bring the old names back. Try them on a copy first.
+- **Everything else leaves the original alone** and saves a new file or folder next to it.
+- **Signed PDFs:** a PDF made by Split PDF or Shrink no longer has a valid digital
+  signature. Keep the original.
+- **Shrink saves images as JPEG.** See-through areas turn white, and some detail is lost.
+- **Zip for Client goes by name only.** It leaves out `.git`, `node_modules`, `.DS_Store`,
+  `.env` and `.env.*`. It can't tell whether another file holds something private, so check
+  the zip before you send it.
 
 ### If an action is missing
 
@@ -114,8 +129,8 @@ Terminal uses Bash or zsh.
   that folder.
 - Our actions never ask for your password or admin rights. If one does, cancel and report it.
 - Try a new action on a copy of a file first.
-- Copy Path puts file paths on your clipboard. They can include your user name and
-  folder names, so check before you paste them in public.
+- Copy Path and Copy Relative Path put file paths on your clipboard. They can
+  include your user name and folder names, so check before you paste them in public.
 - On a work Mac, check your organisation's rules before you install.
 - Report a security problem
   [privately](https://github.com/Slash-ui/finder-quick-actions/security/advisories/new),
