@@ -81,6 +81,7 @@ nav a:hover { text-decoration: underline; text-decoration-color: var(--orange); 
 .card p { margin-top: 10px; }
 .card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px 48px; }
 .card > * { min-width: 0; }
+.card video { display: block; width: 100%; height: auto; margin-bottom: 20px; border-radius: 10px; background: var(--ghost); }
 summary { cursor: pointer; font-weight: 600; color: var(--black); padding-block: 12px; }
 details { margin-top: 8px; }
 details pre { margin-top: 4px; }
