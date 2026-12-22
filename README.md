@@ -47,6 +47,7 @@ is one short script you can read before you install it.
 | Action | Works on | What it does |
 |---|---|---|
 | [Copy Path](actions/copy-path/run.sh) | Any file or folder | Copies the full path of each selected item to the clipboard, one per line |
+| [Shrink](actions/shrink/run.sh) | Images and PDFs | Saves a smaller copy below 10 MB, below 5 MB or at web size. Images are saved as JPEG |
 
 ## Install
 
