@@ -87,6 +87,7 @@ details { margin-top: 8px; }
 details pre { margin-top: 4px; }
 
 .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; }
+.lead + .ways { margin-top: 40px; }
 .ways > * { min-width: 0; }
 h2 + .ways { margin-block: 40px; }
 .note { background: #fdece4; color: var(--black); padding: 16px 20px; border-radius: 12px; }
