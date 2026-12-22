@@ -1,0 +1,5 @@
+{
+  "name": "Save New Version",
+  "description": "Makes a numbered copy next to each selected file or folder, such as Quote_v2.docx, then Quote_v3.docx.",
+  "accepts": ["public.item"]
+}
