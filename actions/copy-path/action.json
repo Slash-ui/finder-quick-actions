@@ -1,0 +1,5 @@
+{
+  "name": "Copy Path",
+  "description": "Copies the full path of each selected file or folder to the clipboard, one per line.",
+  "accepts": ["public.item"]
+}
