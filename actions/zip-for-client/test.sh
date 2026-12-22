@@ -23,7 +23,7 @@ holds() { # zip, then every name it should hold, in order
 fails() { # words in the message, then the selection
   local words="$1"
   shift
-  if /bin/bash "$RUN" "$@"; then exit 1; fi
+  /bin/bash "$RUN" "$@"
   grep -q "$words" "$STUB/alert"
 }
 
@@ -101,3 +101,13 @@ chmod 700 read-only
 
 [ -z "$(find . -name '.zip-for-client*')" ]
 /bin/bash "$RUN"
+
+# If our message can't be shown, it fails, so that macOS says something.
+mv "$STUB/bin/osascript" "$STUB/bin/working"
+cat > "$STUB/bin/osascript" <<'STUB'
+#!/bin/bash
+if [ "$1" = "-l" ] || [ "$#" -gt 2 ]; then exec "$STUB/bin/working" "$@"; fi
+exit 1
+STUB
+chmod +x "$STUB/bin/osascript"
+if /bin/bash "$RUN" "$here/gone.txt"; then exit 1; fi

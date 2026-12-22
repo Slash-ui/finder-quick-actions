@@ -26,7 +26,7 @@ sides() { sips -g pixelWidth -g pixelHeight "$1" | awk '/pixel/ { printf "%s ", 
 fails() { # the message expected, then the selection
   local message="$1"
   shift
-  if /bin/bash "$RUN" "$@"; then exit 1; fi
+  /bin/bash "$RUN" "$@"
   printf '%s\n' "$message" | diff - "$STUB/alert"
   rm "$STUB/alert"
 }
@@ -160,3 +160,14 @@ pick ''
 find . | diff "$STUB/list" -
 [ ! -e "$STUB/alert" ]
 [ -z "$(find . -name '.shrink*')" ]
+
+# If our message can't be shown, it fails, so that macOS says something.
+pick 'Below 5 MB'
+mv "$STUB/bin/osascript" "$STUB/bin/working"
+cat > "$STUB/bin/osascript" <<'STUB'
+#!/bin/bash
+if [ "$1" = "-l" ] || [ "$#" -gt 2 ]; then exec "$STUB/bin/working" "$@"; fi
+exit 1
+STUB
+chmod +x "$STUB/bin/osascript"
+if /bin/bash "$RUN" "$here/broken.pdf"; then exit 1; fi

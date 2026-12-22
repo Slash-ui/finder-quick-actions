@@ -81,7 +81,7 @@ has my-tool.app
 echo old > a-b.txt
 echo new > 'A B.txt'
 touch .Hidden '---.txt' 'Last One.txt'
-if /bin/bash "$RUN" "$here/A B.txt" "$here/.Hidden" "$here/---.txt" "$here/Last One.txt"; then exit 1; fi
+/bin/bash "$RUN" "$here/A B.txt" "$here/.Hidden" "$here/---.txt" "$here/Last One.txt"
 has 'A B.txt'
 has .Hidden
 has ---.txt
@@ -97,7 +97,7 @@ case "$3" in */stay-put.txt) exit 1 ;; *) exec /bin/mv "$@" ;; esac
 STUB
 chmod +x "$STUB/bin/mv"
 touch 'Stay Put.txt'
-if /bin/bash "$RUN" "$here/Stay Put.txt"; then exit 1; fi
+/bin/bash "$RUN" "$here/Stay Put.txt"
 has 'Stay Put.txt'
 rm "$STUB/bin/mv" "$STUB/alert"
 
@@ -120,3 +120,14 @@ has 'Stay Put.txt'
 /bin/bash "$RUN"
 [ ! -e "$STUB/alert" ]
 [ -z "$(find . -name '.change-name-case*')" ]
+
+# If our message can't be shown, it fails, so that macOS says something.
+pick 'kebab-case'
+mv "$STUB/bin/osascript" "$STUB/bin/working"
+cat > "$STUB/bin/osascript" <<'STUB'
+#!/bin/bash
+if [ "$1" = "-l" ] || [ "$#" -gt 2 ]; then exec "$STUB/bin/working" "$@"; fi
+exit 1
+STUB
+chmod +x "$STUB/bin/osascript"
+if /bin/bash "$RUN" "$here/.Hidden"; then exit 1; fi

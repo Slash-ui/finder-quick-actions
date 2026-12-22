@@ -57,10 +57,14 @@ done
 - `${file%.*}` cuts at a dot in a folder name if the file has no extension. Split off
   `${file##*/}` first when that can happen.
 - Write to a temporary name in the same folder, then `mv -n`, so a failure leaves no half file.
-- One bad file shouldn't stop the rest: note it, carry on, then report and exit 1.
+- One bad file shouldn't stop the rest: note it, carry on, then report.
 - Don't delete. If the action is about removing things, move them to the Trash through Finder.
 
 ## Tell the person
 
 If the result isn't visible in Finder, show a short notification. Say what happened and to
 how many items. Never show an error code by itself.
+
+After your own message, exit 0. If a script exits with an error, macOS adds a second message
+that says only 'The action "Run Shell Script" encountered an error'. Exit 1 only if your own
+message couldn't be shown.

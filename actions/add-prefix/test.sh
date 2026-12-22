@@ -35,7 +35,7 @@ renames() { # choice, name, new name
 keeps() { # a name with no prefix to remove
   pick 'Remove'
   touch -- "$1"
-  if /bin/bash "$RUN" "$here/$1"; then exit 1; fi
+  /bin/bash "$RUN" "$here/$1"
   [ -e "./$1" ]
   grep -qF -- "$1: " "$STUB/alert"
   rm -- "$1" "$STUB/alert"
@@ -64,7 +64,7 @@ renames 'Remove' "01-$odd" "$odd"
 renames 'Year:' $'two\nlines' $'2026-two\nlines'
 renames 'Remove' $'2026-two\nlines' $'two\nlines'
 mkdir 'My Folder.old'
-/bin/bash "$RUN" "$here/My Folder.old" 2>/dev/null && exit 1
+/bin/bash "$RUN" "$here/My Folder.old"
 rm "$STUB/alert"
 pick 'Year:'
 /bin/bash "$RUN" "$here/My Folder.old"
@@ -74,7 +74,7 @@ pick 'Year:'
 pick 'Numbers'
 echo old > 02-file3
 touch file10 file2 file3 .hidden File1
-if /bin/bash "$RUN" "$here/file10" "$here/.hidden" "$here/file3" "$here/file2" "$here/File1"; then exit 1; fi
+/bin/bash "$RUN" "$here/file10" "$here/.hidden" "$here/file3" "$here/file2" "$here/File1"
 [ -e 01-File1 ]
 [ -e 02-file2 ]
 [ -e 03-file3 ]
@@ -83,7 +83,7 @@ if /bin/bash "$RUN" "$here/file10" "$here/.hidden" "$here/file3" "$here/file2" "
 
 echo taken > 01-a
 touch a b
-if /bin/bash "$RUN" "$here/a" "$here/b"; then exit 1; fi
+/bin/bash "$RUN" "$here/a" "$here/b"
 [ -e a ]
 [ -e 01-b ]
 [ "$(cat 01-a)" = taken ]
@@ -97,7 +97,7 @@ case "$2" in */stuck) exit 0 ;; *) exec /bin/mv "$@" ;; esac
 STUB
 chmod +x "$STUB/bin/mv"
 touch stuck unstuck
-if /bin/bash "$RUN" "$here/stuck" "$here/unstuck"; then exit 1; fi
+/bin/bash "$RUN" "$here/stuck" "$here/unstuck"
 [ -e stuck ]
 [ -e 01-unstuck ]
 [ "$(cat "$STUB/alert")" = 'stuck: could not be renamed' ]
@@ -123,3 +123,14 @@ pick 'nothing in the list'
 [ -e a ]
 /bin/bash "$RUN"
 [ ! -e "$STUB/alert" ]
+
+# If our message can't be shown, it fails, so that macOS says something.
+pick 'Numbers'
+mv "$STUB/bin/osascript" "$STUB/bin/working"
+cat > "$STUB/bin/osascript" <<'STUB'
+#!/bin/bash
+if [ "$1" = "-l" ] || [ "$#" -gt 2 ]; then exec "$STUB/bin/working" "$@"; fi
+exit 1
+STUB
+chmod +x "$STUB/bin/osascript"
+if /bin/bash "$RUN" "$here/.hidden"; then exit 1; fi
