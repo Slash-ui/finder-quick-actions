@@ -26,6 +26,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+REPO_URL = "https://github.com/Slash-ui/finder-quick-actions"
 BUNDLE_PREFIX = "com.slashui.finder-quick-actions."
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 &+()-]{0,39}")
@@ -221,6 +222,10 @@ def build(actions, out):
             (contents / name).write_bytes(plistlib.dumps(data))
         bundles.append(bundle)
     return bundles
+
+
+def download_url(version, name):
+    return f"{REPO_URL}/releases/download/v{version}/{name}"
 
 
 def guide(actions, version):

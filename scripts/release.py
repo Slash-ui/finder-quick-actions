@@ -4,7 +4,7 @@
     scripts/release.py            show the next version and notes; changes nothing
     scripts/release.py cut        make release/X.Y.Z, push it, open a pull request
     scripts/release.py tag        after the merge: sign and push the vX.Y.Z tag
-    scripts/release.py notes X.Y.Z    print the release page: changes, then the user guide
+    scripts/release.py notes X.Y.Z    print the release page: downloads, changes, user guide
 
 Breaking changes bump MAJOR (MINOR while on 0.x), feat bumps MINOR, and fix,
 perf and revert bump PATCH. Other commit types release nothing by themselves.
@@ -21,6 +21,7 @@ from commits import SUBJECT
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = ROOT / "VERSION"
 CHANGELOG = ROOT / "CHANGELOG.md"
+SITE_URL = "https://slash-ui.github.io/finder-quick-actions/"
 BREAKING = re.compile(r"^BREAKING[ -]CHANGE: (.+)", re.M)
 
 
@@ -85,7 +86,22 @@ def section(changelog, version):
 def notes(version):
     """The text of the GitHub Release."""
     changes = section(CHANGELOG.read_text("utf-8"), version)
-    return f"## What's changed\n\n{changes}\n\n{qa.guide(qa.load([]), version)}"
+    actions = qa.load([])
+    single = "\n".join(f"- [{meta['name']} only]({qa.download_url(version, f'{folder.name}-{version}.zip')})"
+                       for folder, meta in actions)
+    return f"""## Download
+
+**[Download all Quick Actions]({qa.download_url(version, f'finder-quick-actions-{version}.zip')})** in one zip, or take one at a time:
+
+{single}
+
+Check your download with [SHA256SUMS]({qa.download_url(version, 'SHA256SUMS')}). For a quick introduction, see the [website]({SITE_URL}).
+
+## What's changed
+
+{changes}
+
+{qa.guide(actions, version)}"""
 
 
 def plan():

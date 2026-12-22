@@ -30,6 +30,7 @@
 <p align="center">
   <a href="#actions">Actions</a> ·
   <a href="#install">Install</a> ·
+  <a href="https://slash-ui.github.io/finder-quick-actions/">Website</a> ·
   <a href="docs/user-guide.md">User guide</a> ·
   <a href="#add-your-own">Add your own</a> ·
   <a href="#security">Security</a> ·

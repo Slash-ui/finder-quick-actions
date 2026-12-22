@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Finder Quick Actions by Slash UI</title>
+<meta name="description" content="Free, open-source Quick Actions for the macOS Finder. Right-click a file and it's done. Each one is a short script you can read before you install it.">
+<meta property="og:title" content="Finder Quick Actions by Slash UI">
+<meta property="og:description" content="Free, open-source Quick Actions for the macOS Finder. Right-click a file and it's done.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="logo" href="https://slashui.com"><img src="assets/logo.svg" alt="Slash UI" width="130" height="72"></a>
+  <nav aria-label="Main">
+    <a href="#actions">Actions</a>
+    <a href="#install">Install</a>
+    <a href="#safety">Safety</a>
+    <a href="{{REPO}}">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <div>
+    <h1><span class="line">Right-click.</span> <em>Done.</em></h1>
+    <p class="lead">Small file jobs, one click away in the Finder menu you already use. Free, open source and short enough to read before you install.</p>
+    <p class="buttons">
+      <a class="button" href="{{BUNDLE}}">Download all actions</a>
+      <a class="plain" href="#install">How to install</a>
+    </p>
+    <p class="small">Version {{VERSION}} for macOS. <a href="{{RELEASE}}">What's in this release</a></p>
+  </div>
+
+  <div class="stage" role="img" aria-label="Illustration: a file is right-clicked in Finder, Copy Path is chosen from the Quick Actions menu, and the file's full path is ready to paste.">
+    <div class="window">
+      <div class="bar"><i></i><i></i><i></i><b>Projects</b></div>
+      <ul>
+        <li>Floor plan.pdf</li>
+        <li class="on">Quote March.pdf</li>
+        <li>Site photos</li>
+        <li>Notes.txt</li>
+      </ul>
+    </div>
+    <div class="menu one"><span>Open</span><span>Get Info</span><span>Rename</span><hr><span class="open">Quick Actions</span></div>
+    <div class="menu two">{{MENU}}</div>
+    <p class="pasted">/Users/you/Projects/Quote March.pdf</p>
+  </div>
+</section>
+
+<section class="bone" id="actions">
+  <div class="wrap">
+    <h2>What you can do</h2>
+    <p class="lead">One download has every action. You can also take them one at a time.</p>
+    <div class="cards">
+{{CARDS}}
+    </div>
+    <p>Missing one you need? <a href="{{REPO}}/blob/v{{VERSION}}/CONTRIBUTING.md">Add your own</a> or <a href="{{REPO}}/issues">suggest it</a>.</p>
+  </div>
+</section>
+
+<section class="wrap" id="install">
+  <h2>How to install</h2>
+  <div class="ways">
+    <div>
+      <h3>From the download</h3>
+      <ol>
+        <li><a href="{{BUNDLE}}">Download all actions</a>, then <a href="#check">check the file</a>.</li>
+        <li>Double-click the zip to unzip it, and open the new folder.</li>
+        <li>Double-click an action, such as <code>{{EXAMPLE}}.workflow</code>, and choose <strong>Install</strong>.</li>
+        <li>In Finder, right-click a file and open <strong>Quick Actions</strong>.</li>
+      </ol>
+      <p class="note">The actions aren't signed or notarised by Apple, so macOS may warn you or refuse to open one. Don't turn off any macOS protection. Install from the source instead.</p>
+    </div>
+    <div>
+      <h3>From the source</h3>
+      <p>This builds the actions on your own Mac from the scripts you can read. You need Apple's command line tools: <code>xcode-select --install</code></p>
+      <pre tabindex="0" aria-label="Commands to install from the source"><code>git clone --branch v{{VERSION}} --depth 1 \
+  {{REPO}}.git
+cd finder-quick-actions
+scripts/qa.py install</code></pre>
+      <p>It never replaces a Quick Action that came from somewhere else.</p>
+    </div>
+  </div>
+  <p>Action not in the menu? In System Settings, search for "Extensions", open the Finder list and turn it on. The <a href="{{REPO}}/blob/v{{VERSION}}/docs/user-guide.md">user guide</a> also covers updating and removing.</p>
+</section>
+
+<section class="dark" id="safety">
+  <div class="wrap ways">
+    <div>
+      <h2>Read it before you run it</h2>
+      <p class="lead">An action runs as you, on your files. So each one is a short script, and a person reads every change before it's published.</p>
+      <h3>Our actions never</h3>
+      <ul>
+        <li>use the network or collect anything</li>
+        <li>ask for your password or admin rights</li>
+        <li>hide what they run</li>
+        <li>delete folders, or replace a file without asking</li>
+        <li>switch off a macOS protection</li>
+      </ul>
+    </div>
+    <div id="check">
+      <h3>Check your download</h3>
+      <p>Save <a href="{{SUMS}}">SHA256SUMS</a> next to the zip in Downloads. Before you unzip it, run this in Terminal:</p>
+      <pre tabindex="0" aria-label="Commands to check the download"><code>cd ~/Downloads
+shasum -a 256 --ignore-missing -c SHA256SUMS</code></pre>
+      <p>It should say <strong>OK</strong>. If it says <strong>FAILED</strong>, delete the file.</p>
+      <p>To confirm that our release process built it, use the <a href="https://cli.github.com">GitHub CLI</a>:</p>
+      <pre tabindex="0" aria-label="Command to confirm where the download was built"><code>gh attestation verify \
+  finder-quick-actions-{{VERSION}}.zip \
+  --repo Slash-ui/finder-quick-actions</code></pre>
+      <p>Found a security problem? <a href="{{REPO}}/security/advisories/new">Report it privately</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ai">
+  <h2>How we used AI</h2>
+  <p class="lead">We used AI tools to help create these Quick Actions. Each change carries the name of the person who made it, so there is always someone who answers for it.</p>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Made by <a href="https://slashui.com">Slash UI</a> in Singapore. <a href="{{REPO}}/blob/v{{VERSION}}/LICENSE">MIT licence</a>. This page has no cookies or trackers of ours; GitHub hosts it and may log visits.</p>
+  <p>Typefaces, under the SIL Open Font License: <a href="fonts/OFL-playfair-display.txt">Playfair Display</a>, <a href="fonts/OFL-hanken-grotesk.txt">Hanken Grotesk</a> and <a href="fonts/OFL-geist-mono.txt">Geist Mono</a>.</p>
+</footer>
+</body>
+</html>

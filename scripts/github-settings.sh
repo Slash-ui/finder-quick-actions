@@ -56,6 +56,15 @@ send PUT "$repo/actions/permissions/selected-actions" '{"github_owned_allowed": 
 send PUT "$repo/actions/permissions/workflow" '{"default_workflow_permissions": "read", "can_approve_pull_request_reviews": false}'
 send PUT "$repo/actions/permissions/fork-pr-contributor-approval" '{"approval_policy": "all_external_contributors"}'
 
+# The website. Only the release workflow, on a version tag, may publish it.
+if gh api --silent "$repo/pages" 2>/dev/null; then method=PUT; else method=POST; fi
+send "$method" "$repo/pages" '{"build_type": "workflow"}'
+send PUT "$repo/environments/github-pages" '{"deployment_branch_policy": {"protected_branches": false, "custom_branch_policies": true}}'
+policies=$(gh api "$repo/environments/github-pages/deployment-branch-policies" --jq '.branch_policies[].name' 2>/dev/null || true)
+if ! grep -qxF 'v*' <<< "$policies"; then
+  send POST "$repo/environments/github-pages/deployment-branch-policies" '{"name": "v*", "type": "tag"}'
+fi
+
 # No bypass, admins included. No approval count: GitHub doesn't let a sole
 # maintainer approve their own pull request.
 ruleset main '{
