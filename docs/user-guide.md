@@ -129,5 +129,10 @@ made the change, so there is always someone who answers for it.
 
 ### Licence
 
-[MIT](https://github.com/Slash-ui/finder-quick-actions/blob/v{{VERSION}}/LICENSE). The
+The code is under the
+[MIT licence](https://github.com/Slash-ui/finder-quick-actions/blob/v{{VERSION}}/LICENSE). The
 software comes as is, without warranty.
+
+**The Slash UI logo is not covered by that licence.** It belongs to Slash UI Pte Ltd
+(UEN 202601423D), all rights reserved, and is not for public use. Don't use, copy, change
+or share it without our written permission.
