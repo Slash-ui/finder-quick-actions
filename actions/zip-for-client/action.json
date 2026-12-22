@@ -1,0 +1,5 @@
+{
+  "name": "Zip for Client",
+  "description": "Zips the selected items, leaving out anything named .git, node_modules, .DS_Store, .env or .env.*. It goes by name only, so check for other private files yourself.",
+  "accepts": ["public.item"]
+}
