@@ -47,6 +47,7 @@ is one short script you can read before you install it.
 | Action | Works on | What it does |
 |---|---|---|
 | [Copy Path](actions/copy-path/run.sh) | Any file or folder | Copies the full path of each selected item to the clipboard, one per line |
+| [Zip for Client](actions/zip-for-client/run.sh) | Any file or folder | Makes a zip without `.git`, `node_modules`, `.DS_Store`, `.env` and `.env.*`. It goes by name, so check for other private files yourself |
 
 ## Install
 
