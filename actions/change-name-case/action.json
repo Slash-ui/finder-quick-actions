@@ -1,0 +1,5 @@
+{
+  "name": "Change Name Case",
+  "description": "Renames each selected file or folder in the style you pick from a list, such as kebab-case, camelCase or Title Case. The extension stays as it is.",
+  "accepts": ["public.item"]
+}
