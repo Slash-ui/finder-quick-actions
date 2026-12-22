@@ -1,0 +1,5 @@
+{
+  "name": "Add Prefix",
+  "description": "Renames each selected file or folder with a number, month, year or date in front, picked from a list. It can also take one off.",
+  "accepts": ["public.item"]
+}
